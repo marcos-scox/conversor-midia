@@ -4,8 +4,8 @@ Ferramenta no navegador para converter vídeos e arquivos de mídia em MP3 em lo
 
 ## Links
 
-- **Site publicado:** pendente de publicação.
-- **Repositório GitHub:** pendente de criação.
+- **Site publicado:** https://marcos-scox.github.io/conversor-midia/
+- **Repositório GitHub:** https://github.com/marcos-scox/conversor-midia
 
 ## Como usar
 

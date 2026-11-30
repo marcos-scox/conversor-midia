@@ -5,5 +5,5 @@
 - [x] Processamento local e privacidade: FFmpeg WebAssembly e processamento local mantidos; nenhum upload dos arquivos de entrada foi introduzido.
 - [x] Organização do código: HTML, CSS e JavaScript separados em arquivos próprios; verificado que o JavaScript extraído é idêntico ao original.
 - [x] Interface SaaS: nova camada visual moderna, responsiva e acessível, mantendo IDs e controles funcionais; HTML, CSS, JavaScript e manifesto respondem por HTTP 200 no Preview.
-- [x] Documentação: README com instruções de uso, privacidade, estrutura e execução local.
-- [ ] Entrega: criar o repositório GitHub, publicar o site e inserir os links finais no README.
+- [x] Documentação: README com instruções de uso, privacidade, estrutura, execução local e links do repositório e do GitHub Pages.
+- [x] Repositório GitHub público criado; Pages configurado para publicar a branch `main` a partir da raiz; site publicado e acessível por HTTPS.
