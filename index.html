@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="Converta vídeos para MP3 e crie vídeos MP4 com capa. Seus arquivos são processados localmente no navegador.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>Conversor de Mídia — MP4 ⇄ MP3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <h1>Conversor MP4 ⇄ MP3</h1>
+      <p class="lede">Tira o áudio de vídeos em MP3 e transforma MP3 em vídeo com capa. A conversão roda no seu navegador: nenhum arquivo é enviado para a internet.</p>
+    </div>
+    <div class="engine" id="engine" data-s="load" role="status" aria-live="polite">
+      <span class="dot"></span><span id="engTxt">Preparando o motor…</span>
+      <div class="ebar"><i id="engBar"></i></div>
+      <button id="engRetry" hidden>Tentar de novo</button>
+    </div>
+  </div>
+  <nav class="tabs wrap" role="tablist" aria-label="Modo">
+    <button role="tab" id="tab-a" aria-controls="pane-a" aria-selected="true">Vídeo → MP3</button>
+    <button role="tab" id="tab-b" aria-controls="pane-b" aria-selected="false">MP3 → Vídeo com capa</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="pane-a" role="tabpanel" aria-labelledby="tab-a">
+    <div class="bar">
+      <div class="field"><span class="lbl" id="l-kbps">Qualidade do MP3</span>
+        <div class="seg" id="kbps" role="group" aria-labelledby="l-kbps">
+          <button data-v="128">128 kbps</button><button data-v="192">192 kbps</button><button data-v="256">256 kbps</button><button data-v="320">320 kbps</button>
+        </div>
+      </div>
+      <p class="hint">Cada arquivo entra na fila e é convertido na hora, um de cada vez. 192 kbps é o padrão de música; 320 é a qualidade máxima do MP3.</p>
+    </div>
+    <label class="drop" id="dropA">
+      <input type="file" id="inA" multiple accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.avi,.m4a,.wav,.ogg,.flac">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="5"/><path d="M20 18v12l10-6z" fill="currentColor"/></svg>
+      <strong>Solte os vídeos aqui</strong>
+      <span>ou clique para escolher · MP4, MOV, MKV, WEBM, AVI · vários de uma vez</span>
+    </label>
+    <div class="qhead" id="qhead" hidden>
+      <b id="qcount"></b>
+      <div><button class="btn" id="dlAll" hidden>Baixar todos</button><button class="btn" id="clearDone">Limpar concluídos</button></div>
+    </div>
+    <ul class="queue" id="queue" aria-live="polite"></ul>
+    <p class="empty" id="emptyA">Nenhum arquivo ainda. O MP3 sai com o mesmo nome do vídeo.</p>
+  </section>
+
+  <section id="pane-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+    <div class="studio">
+      <div class="controls">
+        <div class="slotw">
+          <label class="slot" id="slotAudio">
+            <input type="file" id="inAudio" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac">
+            <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+            <span class="sk">1 · Áudio</span><strong id="audioName">Escolher o MP3</strong><span class="meta" id="audioMeta">ou arraste o arquivo aqui</span>
+          </label>
+          <button class="x" id="rmAudio" aria-label="Remover áudio" hidden><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+        </div>
+        <div class="slotw">
+          <label class="slot" id="slotCover">
+            <input type="file" id="inCover" accept="image/*">
+            <span class="thumb img" id="coverThumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg></span>
+            <span class="sk">2 · Capa (opcional)</span><strong id="coverName">Escolher imagem</strong><span class="meta" id="coverMeta">JPG, PNG ou WEBP · aceita Ctrl+V</span>
+          </label>
+          <button class="x" id="rmCover" aria-label="Remover capa" hidden><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+        </div>
+        <p class="note" id="artNote" hidden>Usando a capa que veio dentro do MP3. Escolha outra imagem se quiser trocar.</p>
+
+        <div class="field"><span class="lbl" id="l-fmt">Formato do vídeo</span>
+          <div class="seg" id="fmt" role="group" aria-labelledby="l-fmt">
+            <button data-v="orig">Igual à capa</button><button data-v="sq">Quadrado 1:1</button><button data-v="h">Horizontal 16:9</button><button data-v="v">Vertical 9:16</button>
+          </div>
+        </div>
+        <div class="field"><span class="lbl" id="l-fit">Enquadramento da capa</span>
+          <div class="seg" id="fit" role="group" aria-labelledby="l-fit">
+            <button data-v="blur">Inteira, fundo desfocado</button><button data-v="black">Inteira, fundo preto</button><button data-v="fill">Preencher (corta)</button>
+          </div>
+        </div>
+        <div class="field"><span class="lbl" id="l-fps">Quadros por segundo</span>
+          <div class="seg" id="fps" role="group" aria-labelledby="l-fps">
+            <button data-v="1">1 qps · rápido</button><button data-v="30">30 qps · compatível com tudo, mais lento</button>
+          </div>
+        </div>
+        <div class="field"><span class="lbl" id="l-ak">Qualidade do áudio no vídeo</span>
+          <div class="seg" id="akbps" role="group" aria-labelledby="l-ak">
+            <button data-v="128">128 kbps</button><button data-v="192">192 kbps</button><button data-v="256">256 kbps</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="frame"><canvas id="cv" width="1080" height="1080" aria-label="Prévia da capa do vídeo"></canvas></div>
+        <div class="sinfo"><span id="dims">1080 × 1080</span><span id="durB">Sem áudio escolhido</span></div>
+      </div>
+
+      <div class="action">
+        <button class="btn pri big" id="go" disabled>Gerar MP4</button>
+        <div class="prog" id="progB" hidden><span class="ptxt" id="ptxtB">Na fila…</span><button class="btn" id="cancelB">Cancelar</button><div class="pbar"><i id="pbarB"></i></div></div>
+        <p class="err" id="errB" hidden></p>
+        <div class="result" id="resB" hidden>
+          <video id="vidB" controls playsinline></video>
+          <a class="btn pri big" id="dlB" download>Baixar MP4</a>
+          <p id="resInfo"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>O motor de conversão (FFmpeg em WebAssembly, cerca de 31 MB) é baixado uma vez ao abrir a página. Depois disso, os arquivos são processados só no seu computador.</p>
+    <p>No modo 1 qps o vídeo fica pronto bem mais rápido e toca normalmente, porque a imagem é parada. Use 30 qps se alguma rede social recusar o arquivo.</p>
+  </footer>
+</main>
+
+<script src="src/js/conversor.js"></script>
+</body>
+</html>
